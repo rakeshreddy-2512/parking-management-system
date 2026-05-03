@@ -1,0 +1,1 @@
+import {Router} from 'express';import {createBooking,getBookings} from '../controllers/bookingController.js';import {auth} from '../middleware/auth.js'; const r=Router(); r.get('/',auth,getBookings); r.post('/',auth,createBooking); export default r;
