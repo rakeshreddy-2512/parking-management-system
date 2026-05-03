@@ -1,0 +1,2 @@
+import Booking from '../models/Booking.js';import Payment from '../models/Payment.js';import Slot from '../models/Slot.js';
+export const getAnalytics=async(_req,res)=>{const [bookings,revenue,slots]=await Promise.all([Booking.countDocuments(),Payment.aggregate([{ $match:{status:'paid'} },{ $group:{ _id:null,total:{ $sum:'$amount' } }}]),Slot.countDocuments()]); res.json({bookings,totalRevenue:revenue[0]?.total||0,slots});};

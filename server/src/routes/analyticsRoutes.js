@@ -1,0 +1,1 @@
+import {Router} from 'express';import {getAnalytics} from '../controllers/analyticsController.js';import {auth} from '../middleware/auth.js'; const r=Router(); r.get('/',auth,getAnalytics); export default r;

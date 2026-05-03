@@ -1,0 +1,3 @@
+import QRCode from 'qrcode';import Booking from '../models/Booking.js';import Slot from '../models/Slot.js';
+export const createBooking=async(req,res)=>{const {slotId,vehicleNumber,startAt,endAt}=req.body; const slot=await Slot.findById(slotId); if(!slot||slot.status!=='free') return res.status(400).json({message:'Slot unavailable'}); const booking=await Booking.create({user:req.user.id,slot:slotId,vehicleNumber,startAt,endAt}); booking.entryQR=await QRCode.toDataURL(JSON.stringify({bookingId:booking._id,vehicleNumber,slot:slot.code})); await booking.save(); slot.status='booked'; await slot.save(); res.status(201).json(booking);};
+export const getBookings=async(req,res)=>{const list=await Booking.find().populate('slot user','code name email'); res.json(list);};

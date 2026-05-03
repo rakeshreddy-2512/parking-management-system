@@ -1,0 +1,4 @@
+export default function Auth(){return <div className='grid md:grid-cols-2 gap-6'>
+<form className='bg-white p-6 rounded-xl shadow space-y-3'><h2 className='font-bold text-xl'>Login</h2><input placeholder='Email' className='w-full border p-2 rounded'/><input type='password' placeholder='Password' className='w-full border p-2 rounded'/><button className='bg-slate-900 text-white px-4 py-2 rounded'>Login</button></form>
+<form className='bg-white p-6 rounded-xl shadow space-y-3'><h2 className='font-bold text-xl'>Register</h2><input placeholder='Name' className='w-full border p-2 rounded'/><input placeholder='Email' className='w-full border p-2 rounded'/><input type='password' placeholder='Password' className='w-full border p-2 rounded'/><button className='bg-slate-700 text-white px-4 py-2 rounded'>Create Account</button></form>
+</div>}

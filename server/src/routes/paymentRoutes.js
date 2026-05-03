@@ -1,0 +1,1 @@
+import {Router} from 'express';import {createPayment,listPayments} from '../controllers/paymentController.js';import {auth} from '../middleware/auth.js'; const r=Router(); r.get('/',auth,listPayments); r.post('/',auth,createPayment); export default r;

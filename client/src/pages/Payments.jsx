@@ -1,0 +1,2 @@
+export default function Payments(){const rows=[['TXN-1001','ABC123','$12','Paid'],['TXN-1002','XYZ987','$8','Pending']];
+return <div className='bg-white rounded-xl shadow p-6'><h1 className='text-2xl font-bold mb-4'>Payment Management</h1><table className='w-full text-left'><thead><tr><th>Transaction</th><th>Vehicle</th><th>Amount</th><th>Status</th></tr></thead><tbody>{rows.map(r=><tr key={r[0]} className='border-t'>{r.map(c=><td key={c} className='py-2'>{c}</td>)}</tr>)}</tbody></table></div>}
